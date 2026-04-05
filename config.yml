@@ -1,0 +1,49 @@
+coins:
+  - name: Bitcoin
+    folder_name: bitcoin
+    symbol: BTC-USD
+    api_url: https://query1.finance.yahoo.com/v7/finance/chart/
+    range: 1d
+    interval: 15m
+    period1: 2026-02-05
+    period2: 2026-04-05
+  - name: Ethereum
+    folder_name: ethereum
+    symbol: ETH-USD
+    range: 1d
+    api_url: https://query1.finance.yahoo.com/v7/finance/chart/
+    interval: 15m
+    period1: 2026-02-05
+    period2: 2026-04-05
+  - name: S&P 500
+    folder_name: sp500
+    symbol: SPX
+    range: 1d
+    api_url: https://query1.finance.yahoo.com/v7/finance/chart/
+    interval: 15m
+    period1: 2026-02-05
+    period2: 2026-04-05
+  - name: NASDAQ
+    folder_name: nasdaq
+    symbol: ^IXIC
+    range: 1d
+    api_url: https://query1.finance.yahoo.com/v7/finance/chart/
+    interval: 15m
+    period1: 2026-02-05
+    period2: 2026-04-05
+  - name: EUR to USD
+    folder_name: eur_usd
+    symbol: EURUSD=X
+    range: 1d
+    api_url: https://query1.finance.yahoo.com/v7/finance/chart/
+    interval: 15m
+    period1: 2026-02-05
+    period2: 2026-04-05
+  - name: Gold
+    folder_name: gold
+    symbol: GC=F
+    range: 1d
+    api_url: https://query1.finance.yahoo.com/v7/finance/chart/
+    interval: 15m
+    period1: 2026-02-05
+    period2: 2026-04-05
