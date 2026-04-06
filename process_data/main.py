@@ -18,12 +18,11 @@ def main() -> None:
 
     root = get_main_root()
 
-    root = get_main_root()
-    config = load_yaml(os.path.join(os.getcwd(), 'config.yml'))
+    config = load_yaml(os.path.join(root, 'config.yml'))
     logger.info("Configuration loaded.")
     config_model = ConfigModel.model_validate(config)
 
-    for coin in config_model.coins:
+    for coin in filter(lambda c: c.active, config_model.coins):
         logger.info(f"Processing data for {coin.name} ({coin.symbol})...")
 
         raw_data_dir = os.path.join(root, 'data', 'raw', coin.folder_name)

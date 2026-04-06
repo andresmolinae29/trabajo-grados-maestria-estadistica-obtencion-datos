@@ -1,49 +1,49 @@
 coins:
-  - name: Bitcoin
-    folder_name: bitcoin
-    symbol: BTC-USD
-    api_url: https://query1.finance.yahoo.com/v7/finance/chart/
-    range: 1d
-    interval: 15m
-    period1: 2026-02-05
-    period2: 2026-04-05
-  - name: Ethereum
-    folder_name: ethereum
-    symbol: ETH-USD
-    range: 1d
-    api_url: https://query1.finance.yahoo.com/v7/finance/chart/
-    interval: 15m
-    period1: 2026-02-05
-    period2: 2026-04-05
-  - name: S&P 500
-    folder_name: sp500
-    symbol: SPX
-    range: 1d
-    api_url: https://query1.finance.yahoo.com/v7/finance/chart/
-    interval: 15m
-    period1: 2026-02-05
-    period2: 2026-04-05
-  - name: NASDAQ
-    folder_name: nasdaq
-    symbol: ^IXIC
-    range: 1d
-    api_url: https://query1.finance.yahoo.com/v7/finance/chart/
-    interval: 15m
-    period1: 2026-02-05
-    period2: 2026-04-05
-  - name: EUR to USD
-    folder_name: eur_usd
-    symbol: EURUSD=X
-    range: 1d
-    api_url: https://query1.finance.yahoo.com/v7/finance/chart/
-    interval: 15m
-    period1: 2026-02-05
-    period2: 2026-04-05
-  - name: Gold
-    folder_name: gold
-    symbol: GC=F
-    range: 1d
-    api_url: https://query1.finance.yahoo.com/v7/finance/chart/
-    interval: 15m
-    period1: 2026-02-05
-    period2: 2026-04-05
+- active: true
+  api_url: https://query1.finance.yahoo.com/v7/finance/chart/
+  folder_name: bitcoin
+  interval: 15m
+  name: Bitcoin
+  period1: 2026-04-05 10:19:46.119204
+  range: 1d
+  symbol: BTC-USD
+- active: true
+  api_url: https://query1.finance.yahoo.com/v7/finance/chart/
+  folder_name: ethereum
+  interval: 15m
+  name: Ethereum
+  period1: 2026-04-05 10:19:46.119209
+  range: 1d
+  symbol: ETH-USD
+- active: true
+  api_url: https://query1.finance.yahoo.com/v7/finance/chart/
+  folder_name: sp500
+  interval: 15m
+  name: S&P 500
+  period1: 2026-04-05 10:19:46.119211
+  range: 1d
+  symbol: ^GSPC
+- active: true
+  api_url: https://query1.finance.yahoo.com/v7/finance/chart/
+  folder_name: nasdaq
+  interval: 15m
+  name: NASDAQ
+  period1: 2026-04-05 10:19:46.119212
+  range: 1d
+  symbol: ^IXIC
+- active: true
+  api_url: https://query1.finance.yahoo.com/v7/finance/chart/
+  folder_name: eur_usd
+  interval: 15m
+  name: EUR to USD
+  period1: 2026-04-05 10:19:46.119213
+  range: 1d
+  symbol: EURUSD=X
+- active: true
+  api_url: https://query1.finance.yahoo.com/v7/finance/chart/
+  folder_name: gold
+  interval: 15m
+  name: Gold
+  period1: 2026-04-05 10:19:46.119214
+  range: 1d
+  symbol: GC=F

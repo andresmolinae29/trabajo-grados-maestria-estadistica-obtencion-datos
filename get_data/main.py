@@ -9,6 +9,8 @@ from common import (
     get_pairs_of_dates_from_intervals,
     turn_dates_intervals_to_day_intervals,
     erase_folder_content,
+    update_config_with_new_dates,
+    save_config,
     logger
 )
 
@@ -18,12 +20,16 @@ from .session import custom_session
 def main():
 
     root = get_main_root()
-    config = load_yaml(os.path.join(os.getcwd(), 'config.yml'))
+    config = load_yaml(os.path.join(root, 'config.yml'))
     logger.info("Configuration loaded.")
     config_model = ConfigModel.model_validate(config)
     
-    for coin in config_model.coins:
+    for coin in filter(lambda c: c.active, config_model.coins):
         logger.info(f"Fetching data for {coin.name} ({coin.symbol})...")
+
+        if any([coin.period1 is None, coin.period2 is None]):
+            logger.warning(f"Missing period1 or period2 for {coin.name}. Skipping.")
+            raise ValueError(f"Missing period1 or period2 for {coin.name}. Please update the config.yml file.")
 
         interval_days = turn_dates_intervals_to_day_intervals(coin.period1, coin.period2)
 
@@ -57,8 +63,12 @@ def main():
                     )
                 
                 logger.info(f"Data for {coin.name} saved successfully.")
+                update_config_with_new_dates(config_model, coin.symbol)
+        
             except Exception as e:
                 logger.error(f"Error fetching data for {coin.name}: {e}")
+
+    save_config(config_model, os.path.join(root, 'config.yml'))
     
 
 if __name__ == '__main__':

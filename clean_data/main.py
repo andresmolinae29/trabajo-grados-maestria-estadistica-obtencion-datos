@@ -9,6 +9,8 @@ from common import (
     check_and_create_directory,
     erase_folder_content,
     check_file_exists,
+    update_config_with_new_dates,
+    save_config,
     logger,
 )
 
@@ -16,13 +18,11 @@ from common import (
 def main() -> None:
 
     root = get_main_root()
-
-    root = get_main_root()
-    config = load_yaml(os.path.join(os.getcwd(), 'config.yml'))
+    config = load_yaml(os.path.join(root, 'config.yml'))
     logger.info("Configuration loaded.")
     config_model = ConfigModel.model_validate(config)
 
-    for coin in config_model.coins:
+    for coin in filter(lambda c: c.active, config_model.coins):
         logger.info(f"Processing data for {coin.name} ({coin.symbol})...")
 
         processed_data_dir = os.path.join(root, 'data', 'processed', coin.folder_name)
@@ -41,7 +41,9 @@ def main() -> None:
         df = pd.read_csv(os.path.join(processed_data_dir, f'{coin.symbol}_data.csv'), sep=';')
         df = pd.concat([df_historical_data, df], ignore_index=True) if not df_historical_data.empty else df
 
-        df = df.drop_duplicates().sort_values('timestamp').reset_index(drop=True)
+        df = df.sort_values(by=['timestamp', 'open'], ascending=[True, False]) \
+            .drop_duplicates(subset=['timestamp'], keep='first') \
+            .reset_index(drop=True)
 
         df.ffill(inplace=True)
         df.bfill(inplace=True)

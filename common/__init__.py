@@ -11,6 +11,8 @@ from .common import (
     check_and_create_directory,
     erase_folder_content,
     check_file_exists,
+    update_config_with_new_dates,
+    save_config,
     logger
 )
 

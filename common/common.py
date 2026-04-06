@@ -8,6 +8,8 @@ from datetime import datetime, timedelta, date
 from typing import Dict
 from functools import lru_cache
 
+from common.interfaces import ConfigModel
+
 
 @lru_cache
 def get_main_root() -> str:
@@ -29,6 +31,7 @@ logger.addHandler(console_handler)
 logger.addHandler(file_handler)
 
 
+@lru_cache
 def load_yaml(file_path: str) -> Dict:
     with open(file_path, 'r') as file:
         return yaml.safe_load(file)
@@ -97,6 +100,19 @@ def erase_folder_content(folder_path: str) -> None:
 
 def check_file_exists(file_path: str) -> bool:
     return os.path.isfile(file_path)
+
+
+def update_config_with_new_dates(config: ConfigModel, coin_symbol: str) -> None:
+    for coin in config.coins:
+        if coin.symbol == coin_symbol:
+            coin.period1 = coin.period2
+            break
+
+
+def save_config(config: ConfigModel, file_path: str) -> None:
+    with open(file_path, 'w') as file:
+        yaml.safe_dump(config.model_dump(), file, encoding='utf-8', allow_unicode=True)
+
 
 if __name__ == '__main__':
     pass
