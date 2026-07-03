@@ -4,7 +4,7 @@ coins:
   folder_name: bitcoin
   interval: 15m
   name: Bitcoin
-  period1: 2026-05-11 16:54:49.961640
+  period1: 2026-07-02 11:34:03.198546
   range: 1d
   symbol: BTC-USD
 - active: true
@@ -12,7 +12,7 @@ coins:
   folder_name: ethereum
   interval: 15m
   name: Ethereum
-  period1: 2026-05-11 16:54:49.961646
+  period1: 2026-07-02 11:34:03.198557
   range: 1d
   symbol: ETH-USD
 - active: true
@@ -20,7 +20,7 @@ coins:
   folder_name: sp500
   interval: 15m
   name: S&P 500
-  period1: 2026-05-11 16:54:49.961648
+  period1: 2026-07-02 11:34:03.198560
   range: 1d
   symbol: ^GSPC
 - active: true
@@ -28,7 +28,7 @@ coins:
   folder_name: nasdaq
   interval: 15m
   name: NASDAQ
-  period1: 2026-05-11 16:54:49.961649
+  period1: 2026-07-02 11:34:03.198562
   range: 1d
   symbol: ^IXIC
 - active: true
@@ -36,7 +36,7 @@ coins:
   folder_name: eur_usd
   interval: 15m
   name: EUR to USD
-  period1: 2026-05-11 16:54:49.961650
+  period1: 2026-07-02 11:34:03.198564
   range: 1d
   symbol: EURUSD=X
 - active: true
@@ -44,6 +44,6 @@ coins:
   folder_name: gold
   interval: 15m
   name: Gold
-  period1: 2026-05-11 16:54:49.961651
+  period1: 2026-07-02 11:34:03.198566
   range: 1d
   symbol: GC=F
